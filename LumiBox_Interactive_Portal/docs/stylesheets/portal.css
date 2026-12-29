@@ -1,0 +1,40 @@
+.lb-interactive{border:1px solid var(--md-default-fg-color--lightest);padding:1rem;border-radius:.75rem;background:var(--md-default-bg-color);margin:1.3rem 0;box-shadow:0 6px 22px #25464c0b}
+.lb-controls{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,10.5rem),1fr));gap:.8rem;align-items:end;margin-bottom:1rem}
+.lb-interactive label{display:flex;flex-direction:column;gap:.3rem;font-weight:650;color:var(--md-default-fg-color);font-size:.72rem}
+.lb-interactive select,.lb-interactive input[type=search]{width:100%;padding:.55rem .65rem;background:var(--md-default-bg-color);color:var(--md-default-fg-color);border:1px solid var(--md-default-fg-color--light);border-radius:.35rem;font:inherit;min-height:2rem}
+.lb-interactive input[type=range]{width:100%;accent-color:#008c83;min-height:1.65rem}
+.lb-interactive output{display:inline;color:var(--md-accent-fg-color);font-variant-numeric:tabular-nums}
+.lb-interactive button{border:1px solid #117b74;background:#117b74;color:white;border-radius:.4rem;padding:.55rem .9rem;font:inherit;font-weight:650;cursor:pointer;min-height:2rem;margin:.15rem .2rem .15rem 0}
+.lb-interactive button:hover{background:#0a5557}.lb-interactive :focus-visible{outline:3px solid #dfa951;outline-offset:3px}
+.lb-pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:.65rem}
+.lb-visual{background:var(--md-code-bg-color);border:1px solid var(--md-default-fg-color--lightest);padding:.65rem;border-radius:.5rem;min-width:0}
+.lb-visual h3{margin:.1rem 0 .45rem!important;font-size:.84rem!important;line-height:1.4}
+.lb-visual canvas{display:block;width:100%;height:auto;max-width:100%;background:#101e2c;border-radius:.28rem}
+.lb-pair canvas{image-rendering:pixelated;aspect-ratio:55 / 47}
+.lb-volume-box canvas{touch-action:none;cursor:grab}
+.lb-volume-box canvas:active{cursor:grabbing}
+.lb-signed-key{height:.4rem;background:linear-gradient(90deg,#59c2f2,#152434,#ffbf63);border-radius:.25rem;margin:.6rem 0 .3rem}
+.lb-small{font-size:.64rem!important;line-height:1.45!important;overflow-wrap:anywhere;margin:.35rem 0!important;color:var(--md-default-fg-color--light)}
+.lb-status{font-size:.72rem;color:var(--md-default-fg-color);padding:.5rem .65rem;border-radius:.35rem;background:var(--md-code-bg-color);overflow-wrap:anywhere}
+.lb-metric{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.35rem;font-size:.66rem;line-height:1.5}
+.lb-metric strong{display:block;font-size:.85rem;color:var(--md-default-fg-color)}
+.lb-table-wrap{margin-top:.75rem;overflow-x:auto}
+.lb-data-table{width:100%;font-size:.68rem!important;white-space:nowrap}
+.lb-data-table tbody tr:hover{background:var(--md-code-bg-color)}
+.lb-dot{display:inline-block;width:.55rem;height:.55rem;border-radius:50%}.lb-dot.teal{background:#0da39d}.lb-dot.gold{background:#d99835}
+.lb-physics-results{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.5rem;margin:.8rem 0}
+.lb-physics-results>div{background:#123743;color:#d7f5f2;border-radius:.5rem;padding:.7rem;min-width:0;overflow-wrap:anywhere;display:flex;flex-direction:column}
+.lb-physics-results span{font-size:.63rem}.lb-physics-results strong{font-size:clamp(.9rem,2vw,1.6rem);font-variant-numeric:tabular-nums;color:#a0eedb}.lb-physics-results small{font-size:.63rem}
+.lb-citation-text{white-space:pre-wrap;overflow-wrap:anywhere;padding:.85rem;font-family:monospace;font-size:.7rem;background:var(--md-code-bg-color);border-radius:.4rem}
+@media(max-width:650px){.lb-pair{grid-template-columns:1fr}.lb-physics-results{grid-template-columns:1fr}.lb-interactive{padding:.6rem}.lb-visual{padding:.4rem}}
+/* Interactive pages have no heading outline; give the workspace that space. */
+@media(min-width:76.25em){
+ body:has(.lb-interactive) .md-sidebar--secondary{display:none}
+ body:has(.lb-interactive) .md-content{max-width:none}
+ body:has(.lb-interactive) .lb-controls{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+.lb-interactive label:has(input[type=range]){display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;column-gap:.5rem}
+.lb-interactive label:has(input[type=range]) input{grid-column:1/-1}
+.lb-interactive label:has(input[type=range]) output{justify-self:end}
+.lb-interactive label:has(input[type=range]) input[type=range]{min-height:1.15rem}
+.lb-interactive button:disabled{opacity:.5;cursor:not-allowed}

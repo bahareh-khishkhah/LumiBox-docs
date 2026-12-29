@@ -1,0 +1,16 @@
+flowchart TD
+ A["Optical properties + source geometry"] --> B["ValoMC: two Monte Carlo draws"]
+ B --> C["Mean fluence Φ"]
+ C --> D["Initial pressure p₀ = Γ μₐ Φ"]
+ D --> E["Conservative grid transfer"]
+ E --> F["k-Wave: acquisition"]
+ F --> G["Input receivers"]
+ F --> H["Held-out receivers"]
+ G --> I["15 reconstruction presets"]
+ I --> J["Prediction at withheld receivers"]
+ H --> K["Held RF residual"]
+ J --> K
+ E --> L["Reference on inverse grid"]
+ I --> M["Retrospective shape fit"]
+ L --> M
+ M --> N["Vessel-weighted error"]

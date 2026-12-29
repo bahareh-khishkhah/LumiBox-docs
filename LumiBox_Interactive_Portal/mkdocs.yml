@@ -1,0 +1,100 @@
+site_name: LumiBox
+site_description: "LumiBox for 2D and 3D photoacoustic simulation and reconstruction"
+site_author: LumiBox project (author review)
+docs_dir: docs
+site_dir: site
+use_directory_urls: true
+strict: true
+theme:
+  name: material
+  language: en
+  logo: assets/logo.svg
+  favicon: assets/logo.svg
+  font: false
+  palette:
+    - scheme: default
+      primary: custom
+      accent: teal
+      toggle:
+        icon: material/weather-night
+        name: Switch to dark mode
+    - scheme: slate
+      primary: custom
+      accent: teal
+      toggle:
+        icon: material/weather-sunny
+        name: Switch to light mode
+  features:
+    - navigation.tabs
+    - navigation.sections
+    - navigation.top
+    - navigation.footer
+    - search.suggest
+    - search.highlight
+    - content.code.copy
+    - content.tabs.link
+  custom_dir: overrides
+plugins:
+  - search
+markdown_extensions:
+  - admonition
+  - attr_list
+  - md_in_html
+  - tables
+  - toc:
+      permalink: true
+  - pymdownx.details
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_code_format
+  - pymdownx.highlight
+  - pymdownx.inlinehilite
+  - pymdownx.tabbed:
+      alternate_style: true
+  - pymdownx.arithmatex:
+      generic: true
+extra_css:
+  - stylesheets/lumibox.css
+  - stylesheets/portal.css
+extra_javascript:
+  - javascripts/portal.js
+  - javascripts/mathjax.js
+  - assets/vendor/mathjax/es5/tex-chtml.js
+extra:
+  generator: false
+copyright: "LumiBox · 1.0.0-rc.5 · Private author-review candidate"
+nav:
+  - Home: index.md
+  - Interactive:
+    - Scientific portal: portal/index.md
+    - Compare reconstructions: portal/compare.md
+    - 3D voxel viewer: portal/volume.md
+    - Benchmark explorer: portal/benchmark.md
+    - Physics lab: portal/physics.md
+    - Resources & citation: portal/resources.md
+  - Get started:
+    - Quick start: guide/start.md
+    - Installation: guide/install.md
+    - Tutorial series: guide/tutorials.md
+    - Illustrated user guide: guide/user-guide.md
+    - Troubleshooting: guide/troubleshooting.md
+  - Science:
+    - Architecture: science/architecture.md
+    - Theory: science/theory.md
+    - Optical modelling: science/optics.md
+    - Acoustic modelling: science/acoustics.md
+    - Reconstruction methods: science/methods.md
+    - Fluence compensation: science/fluence.md
+  - Research:
+    - Gallery: research/gallery.md
+    - Cascade benchmark: research/benchmark.md
+    - Experimental studies: research/experiment.md
+    - Validation & limitations: research/validation.md
+    - Reproducibility: research/reproduce.md
+  - Reference:
+    - MATLAB API: reference/api.md
+    - Citation & provenance: reference/citation.md
+    - Rights & release: reference/rights.md
+    - Download: reference/download.md

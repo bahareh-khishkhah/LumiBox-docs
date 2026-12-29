@@ -1,0 +1,8 @@
+digraph pipeline {
+graph [rankdir=TB, bgcolor="white", pad=0.26, nodesep=0.42, ranksep=0.38, fontname="DejaVu Sans", dpi=160];
+node [shape=box, style="rounded,filled", fontname="DejaVu Sans", fontsize=11, color="#47898a", fillcolor="#e7f3f3", fontcolor="#123845", margin="0.20,0.12"];
+edge [color="#37616a", penwidth=1.25, arrowsize=0.7];
+A [label="Optical properties + source geometry"]; B [label="ValoMC · two Monte Carlo draws"]; C [label="Mean optical fluence"]; D [label="Initial pressure · Γ μₐ Φ"]; E [label="Conservative grid transfer"]; F [label="k-Wave acoustic acquisition"]; G [label="Input receivers"]; H [label="Held-out receivers", fillcolor="#fff0d8", color="#ba8b42"]; I [label="15 reconstruction presets"]; J [label="Withheld receiver prediction"]; K [label="Held RF residual", fillcolor="#fff0d8", color="#ba8b42"]; L [label="Known inverse-grid reference",fillcolor="#fff0d8",color="#ba8b42"]; M [label="Retrospective shape fit"]; N [label="Vessel-weighted error",fillcolor="#fff0d8",color="#ba8b42"];
+A->B->C->D->E->F; F->G->I; F->H; I->J->K; H->K; E->L; L->M; I->M; M->N;
+{rank=same; G; H;} {rank=same; J; M;} {rank=same; K; N;}
+}
